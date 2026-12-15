@@ -75,6 +75,17 @@ try {
   } finally {
     if (errors.length) console.error(errors);
   }
+  await page.setViewportSize({width:375,height:812});
+  const codes = ['zh','zh-Hant','en','ja','ko','de','es','fr','it','pt','ru','nl','pl','tr','id','vi'];
+  for (const code of codes) {
+    await page.goto(base+'/?lang='+code);
+    assert.equal(await page.inputValue('.lang-switch'),code);
+    assert.equal(await page.locator('.lang-switch option').count(),16);
+    assert.ok((await page.getAttribute('[data-paste]','href')).includes('/paste/'+code+'/'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),code);
+    assert.ok((await page.title()).includes('Markdown'),code);
+  }
+  console.log('PASS 16 reader locales and Paste links');
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

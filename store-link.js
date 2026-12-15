@@ -4,7 +4,8 @@ const storeLabels = {
   en: 'Download for Mac', zh: '下载 Mac 版', 'zh-Hant': '下載 Mac 版',
   ja: 'Mac版をダウンロード', ko: 'Mac용 다운로드', de: 'Für Mac laden',
   fr: 'Télécharger pour Mac', es: 'Descargar para Mac', pt: 'Baixar para Mac',
-  it: 'Scarica per Mac'
+  it: 'Scarica per Mac', ru: 'Скачать для Mac', nl: 'Download voor Mac',
+  pl: 'Pobierz na Maca', tr: 'Mac için indir', id: 'Unduh untuk Mac', vi: 'Tải cho Mac'
 };
 document.querySelectorAll('[data-store-label]').forEach(function (label) {
   label.textContent = storeLabels[locale()] || storeLabels.en;
