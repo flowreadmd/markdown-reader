@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" data-i18n-attr="content:metaDescription" content="Flow心流网页版：在线阅读本地 Markdown 文件夹，支持大纲、Mermaid、公式与代码高亮，文件不上传。">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src blob: data: 'self'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title data-i18n="pageTitle">Flow心流 · Markdown 在线阅读器</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" data-i18n-attr="aria-label:navFolders" aria-label="文件夹导航">
+        <div class="brand-row">
+          <img class="brand-mark" src="logo_focus.png" data-i18n-attr="alt:brandAlt" alt="Flow心流">
+        </div>
+
+        <div class="sidebar-heading">
+          <span data-i18n="folders">文件夹</span>
+          <button id="choose-folder" class="icon-button" type="button"
+                  data-i18n-attr="title:chooseFolder;aria-label:chooseFolder"
+                  title="选择文件夹" aria-label="选择文件夹">
+            <i data-lucide="folder-plus"></i>
+          </button>
+        </div>
+        <div id="folder-summary" class="folder-summary" data-i18n="folderSummaryEmpty">尚未选择文件夹</div>
+        <div id="tree" class="tree" aria-live="polite">
+          <div class="tree-empty">
+            <div class="empty-icon">⌂</div>
+            <strong data-i18n="treeEmptyTitle">选择一个本地文件夹</strong>
+            <p data-i18n="treeEmptyDesc">只在当前页面中浏览其中的 Markdown 文件。</p>
+          </div>
+        </div>
+        <input id="folder-input" type="file" webkitdirectory multiple hidden>
+        <input id="file-input" type="file" hidden>
+      </aside>
+
+      <div id="sidebar-resizer" class="sidebar-resizer" role="separator"
+           aria-orientation="vertical" data-i18n-attr="aria-label:resizerLabel"
+           aria-label="拖动调整侧栏宽度" tabindex="0"></div>
+
+      <main class="content">
+        <header class="topbar">
+          <div class="crumbs">
+            <span class="eyebrow">LOCAL READER</span>
+            <span id="current-path" data-i18n="currentPathEmpty">选择文件开始阅读</span>
+          </div>
+          <div class="topbar-actions">
+            <a class="reader-store" data-mac-store href="https://apps.apple.com/cn/app/flow-%E5%BF%83%E6%B5%81-markdown-%E9%98%85%E8%AF%BB%E4%B8%8E%E7%AC%94%E8%AE%B0/id6823574802?pt=129406481&amp;ct=web_reader&amp;mt=12"><span data-store-label>下载 Mac 版</span><span aria-hidden="true">↗</span></a>
+            <button id="open-single" class="icon-button" type="button" data-i18n-attr="title:chooseFileMain;aria-label:chooseFileMain"><i data-lucide="file-plus"></i></button>
+            <button id="find-toggle" class="icon-button" type="button"
+                    data-i18n-attr="title:find;aria-label:find"
+                    title="查找" aria-label="查找">
+              <i data-lucide="search"></i>
+            </button>
+            <button id="outline-toggle" class="icon-button" type="button"
+                    data-i18n-attr="title:openOutline;aria-label:openOutline"
+                    title="打开大纲" aria-label="打开大纲" aria-expanded="false">
+              <i data-lucide="list"></i>
+            </button>
+            <button id="theme-toggle" class="icon-button" type="button"
+                    data-i18n-attr="title:switchTheme;aria-label:switchTheme"
+                    title="切换主题" aria-label="切换主题">
+              <i data-lucide="contrast"></i>
+            </button>
+            <div class="about" tabindex="0" role="button" aria-haspopup="dialog"
+                 data-i18n-attr="aria-label:about" aria-label="关于">
+              <span class="about-trigger"><i data-lucide="info"></i><span data-i18n="about">关于</span></span>
+              <div class="about-popup" role="dialog" data-i18n-attr="aria-label:about" aria-label="关于 Flow心流">
+                <div class="about-title" data-i18n="aboutTitle">关于 Flow心流</div>
+                <p class="about-desc" data-i18n="aboutDesc">本地只读的 Markdown 阅读器 —— 文件只在本机浏览，不上传、不修改。</p>
+                <a class="about-row about-link"
+                   href="https://flowreadmd.com/">
+                  <i data-lucide="book-open"></i>
+                  <span data-i18n="aboutDocLink">使用说明与文档</span>
+                  <i data-lucide="external-link" class="about-ext"></i>
+                </a>
+                <a class="about-row about-link" href="https://flowreadmd.com/feedback.html">
+                  <i data-lucide="message-circle"></i>
+                  <span data-i18n="aboutFeedback">问题反馈</span>
+                  <i data-lucide="external-link" class="about-ext"></i>
+                </a>
+                <a class="about-row about-link" href="https://flowreadmd.com/terms.html">
+                  <i data-lucide="file-text"></i>
+                  <span data-i18n="aboutTerms">使用条款</span>
+                  <i data-lucide="external-link" class="about-ext"></i>
+                </a>
+                <a class="about-row about-link" href="https://flowreadmd.com/privacy.html">
+                  <i data-lucide="shield"></i>
+                  <span data-i18n="aboutPrivacy">隐私政策</span>
+                  <i data-lucide="external-link" class="about-ext"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section id="reader" class="reader" tabindex="0" data-i18n-attr="aria-label:readerAria" aria-label="Markdown 阅读区">
+          <div id="find-panel" class="find-panel" hidden>
+            <input id="find-input" type="search" data-i18n-attr="placeholder:findPlaceholder;aria-label:findPlaceholder" placeholder="查找正文" aria-label="查找正文">
+            <span id="find-count" aria-live="polite">0/0</span>
+            <button id="find-prev" class="find-button" type="button" data-i18n-attr="title:findPrev;aria-label:findPrev" title="上一个" aria-label="上一个"><i data-lucide="chevron-up"></i></button>
+            <button id="find-next" class="find-button" type="button" data-i18n-attr="title:findNext;aria-label:findNext" title="下一个" aria-label="下一个"><i data-lucide="chevron-down"></i></button>
+            <button id="find-close" class="find-button" type="button" data-i18n-attr="title:findClose;aria-label:findClose" title="关闭查找" aria-label="关闭查找"><i data-lucide="x"></i></button>
+          </div>
+          <div class="reader-empty">
+            <div class="reader-kicker">FLOW READER</div>
+            <h1 data-i18n-html="heroTitleHtml">AI 写的 <span class="hl-md">Markdown</span><br>静下心来读</h1>
+            <p data-i18n-html="heroDescHtml">选择电脑上的本地文件夹。Flow心流 只读取其中的 <code>.md</code> 和 <code>.markdown</code> 文件，不会修改原文件。</p>
+            <button id="choose-folder-main" class="primary-button" type="button">
+              <i data-lucide="folder-open" aria-hidden="true"></i> <span data-i18n="chooseFolderMain">选择文件夹</span>
+            </button>
+            <div class="quick-actions">
+              <button id="open-file" type="button" data-i18n="chooseFileMain"></button>
+              <a id="try-demo" href="?demo=transformer" data-i18n="tryDemo"></a>
+            </div>
+            <div class="reader-meta">
+              <span data-i18n="metaReadonly">只读浏览</span>
+              <span class="meta-dot"></span>
+              <span data-i18n="metaCurrentPage">当前页面有效</span>
+              <span class="meta-dot"></span>
+              <span>Chrome / Edge</span>
+            </div>
+            <div class="reader-guide">
+              <div class="reader-guide-title" data-i18n="guideTitle">新手引导 · 三步开始</div>
+              <ol class="reader-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <div class="step-body">
+                    <b data-i18n="step1Title">选一个本地文件夹</b>
+                    <p data-i18n-html="step1DescHtml">点上方按钮、或左侧「文件夹 <span class="step-plus">＋</span>」。只读取 <code>.md</code> / <code>.markdown</code>，不上传、不改动原文件。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <div class="step-body">
+                    <b data-i18n="step2Title">在左侧点开笔记</b>
+                    <p data-i18n="step2Desc">文件夹层级都在左栏，点标题即可阅读；空文件夹会自动隐藏。</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <div class="step-body">
+                    <b data-i18n="step3Title">像在桌面端一样读</b>
+                    <p data-i18n-html="step3DescHtml">代码高亮、表格、公式、Mermaid、图片放大都在；<kbd>⌘F</kbd> 查找、大纲、三套主题随手可切。</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="vendor/marked.min.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+    <script type="module" src="store-link.js"></script>
+    <script type="module" src="i18n.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
