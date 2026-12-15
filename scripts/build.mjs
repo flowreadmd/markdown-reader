@@ -53,3 +53,4 @@ for (const [dir, meta] of Object.entries(lock.packages)) {
     files.map(file => readFileSync(dir + '/' + file, 'utf8')).join('\n'));
 }
 writeFileSync('dist/vendor/NOTICES.txt', notices.join('\n\n'));
+await import('./pages.mjs');

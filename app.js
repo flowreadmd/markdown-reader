@@ -81,7 +81,7 @@ import { t } from './i18n.js';
     if (next) document.body.classList.add(next);
     document.documentElement.style.colorScheme = next === 'depth' ? 'dark' : 'light';
     const brand = document.querySelector('.brand-mark');
-    if (brand) brand.src = next === 'depth' ? 'logo_depth.png' : 'logo_focus.png';
+    if (brand) brand.src = new URL(next === 'depth' ? 'logo_depth.png' : 'logo_focus.png', import.meta.url).href;
     code.rehighlight();
     mermaid.renderAll(); // re-render diagrams so their colors follow the theme
   });
@@ -93,7 +93,7 @@ import { t } from './i18n.js';
   }
   const params = new URLSearchParams(location.search);
   if (params.get('demo') === 'transformer') {
-    fetch('./examples/transformer.md').then(response => {
+    fetch(new URL('./examples/transformer.md', import.meta.url)).then(response => {
       if (!response.ok) throw new Error(t('errOpenNoteMsg'));
       return response.text();
     }).then(text => {

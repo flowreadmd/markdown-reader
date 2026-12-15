@@ -78,13 +78,23 @@ try {
   await page.setViewportSize({width:375,height:812});
   const codes = ['zh','zh-Hant','en','ja','ko','de','es','fr','it','pt','ru','nl','pl','tr','id','vi'];
   for (const code of codes) {
-    await page.goto(base+'/?lang='+code);
+    const html = await readFile('dist/'+code+'/index.html','utf8');
+    assert.ok(html.includes('data-locale="'+code+'"') && !html.includes('undefined'));
+    assert.equal(html.match(/hreflang=/g).length,17);
+    await page.goto(base+'/'+code+'/');
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://flowreadmd.com/reader/'+code+'/');
+    assert.equal(JSON.parse(await page.textContent('[type="application/ld+json"]')).inLanguage,code);
     assert.equal(await page.inputValue('.lang-switch'),code);
     assert.equal(await page.locator('.lang-switch option').count(),16);
     assert.ok((await page.getAttribute('[data-paste]','href')).includes('/paste/'+code+'/'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),code);
     assert.ok((await page.title()).includes('Markdown'),code);
   }
+  await page.setViewportSize({width:1200,height:800});
+  await page.goto(base+'/zh/?demo=transformer');
+  await page.waitForSelector('.mermaid-canvas svg');
+  await page.waitForSelector('.katex');
+  await page.click('#theme-toggle');
   console.log('PASS 16 reader locales and Paste links');
   assert.deepEqual(errors, []);
 } finally {

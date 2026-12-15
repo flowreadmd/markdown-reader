@@ -32,6 +32,8 @@ function detectLocale() {
       try { localStorage.setItem('flow-lang', q); } catch (_) { /* 隐私模式写不了就算了 */ }
       return q;
     }
+    const pageLanguage = document.documentElement.dataset.locale;
+    if (SUPPORTED.includes(pageLanguage)) return pageLanguage;
     const saved = localStorage.getItem('flow-lang');
     if (saved && SUPPORTED.includes(saved)) return saved;
   } catch (_) { /* 取不到就走浏览器语言 */ }
@@ -73,7 +75,8 @@ export function mountLangSwitcher() {
   sel.addEventListener('change', () => {
     try { localStorage.setItem('flow-lang', sel.value); } catch (_) { /* 同上 */ }
     const url = new URL(location.href);
-    url.searchParams.set('lang', sel.value);
+    url.pathname = new URL(sel.value + '/', import.meta.url).pathname;
+    url.searchParams.delete('lang');
     location.replace(url.toString());
   });
   host.appendChild(sel);
@@ -109,10 +112,10 @@ export function applyStatic(root) {
   });
 }
 
-const DICT = {
+export const DICT = {
   en: {
     metaDescription: 'Flow web reader: read local Markdown folders online with outline, Mermaid, math and code highlighting. Files are never uploaded.',
-    pageTitle: 'Flow · Online Markdown Viewer',
+    pageTitle: 'Online Markdown Reader and Viewer | Flow Reader',
     navFolders: 'Folder navigation',
     brandAlt: 'Flow',
     folders: 'Folders',
@@ -138,8 +141,8 @@ const DICT = {
     findPrev: 'Previous',
     findNext: 'Next',
     findClose: 'Close find',
-    heroTitleHtml: 'AI-written <span class="hl-md">Markdown</span><br>read with a calm mind',
-    heroDescHtml: 'Choose a local folder on your computer. Flow reads only its <code>.md</code> and <code>.markdown</code> files, and never changes the originals.',
+    heroTitleHtml: 'Read <span class="hl-md">Markdown</span><br>in your browser',
+    heroDescHtml: 'Open a local <code>.md</code> file or folder. Follow the outline, view Mermaid diagrams and read LaTeX formulas without changing your files.',
     chooseFolderMain: 'Choose Folder',
     tryDemo: 'Read a sample',
     chooseFileMain: 'Open a Markdown file',
@@ -246,7 +249,7 @@ const DICT = {
   },
   zh: {
     metaDescription: 'Flow心流网页版：在线阅读本地 Markdown 文件夹，支持大纲、Mermaid、公式与代码高亮，文件不上传。',
-    pageTitle: 'Flow心流 · Markdown 在线阅读器',
+    pageTitle: '在线 Markdown 阅读器 · 支持 Mermaid 和数学公式 | Flow Reader',
     navFolders: '文件夹导航',
     brandAlt: 'Flow心流',
     folders: '文件夹',
@@ -272,8 +275,8 @@ const DICT = {
     findPrev: '上一个',
     findNext: '下一个',
     findClose: '关闭查找',
-    heroTitleHtml: 'AI 写的 <span class="hl-md">Markdown</span><br>静下心来读',
-    heroDescHtml: '选择电脑上的本地文件夹。Flow心流 只读取其中的 <code>.md</code> 和 <code>.markdown</code> 文件，不会修改原文件。',
+    heroTitleHtml: '在线阅读 <span class="hl-md">Markdown</span>',
+    heroDescHtml: '选择本地 <code>.md</code> 文件或文件夹，沿大纲跳转，查看 Mermaid 图表、LaTeX 公式和高亮代码。原文件保持不变。',
     chooseFolderMain: '选择文件夹',
     tryDemo: '阅读示例',
     chooseFileMain: '打开 Markdown 文件',

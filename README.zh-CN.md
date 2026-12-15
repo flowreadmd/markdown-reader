@@ -1,20 +1,24 @@
 [English](README.md) · **简体中文**
 
-<a href="https://flowreadmd.com/reader/?lang=zh&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/cover-zh.png" width="100%" alt="Flow Reader · 本地 Markdown 阅读器"></a>
+# Flow Reader · 在线 Markdown 阅读器
+
+用浏览器打开本地 Markdown 文件或文件夹，按大纲跳转，查看 Mermaid 流程图、LaTeX 公式和高亮代码。支持 16 种界面语言，原始文件保持不变。
+
+[在线阅读 Markdown](https://flowreadmd.com/reader/zh/?utm_source=github&utm_medium=readme&utm_campaign=reader) · [直接看示例](https://flowreadmd.com/reader/zh/?demo=transformer&utm_source=github&utm_medium=readme&utm_campaign=reader)
+
+<a href="https://flowreadmd.com/reader/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/cover-zh.png" width="100%" alt="Flow Reader · 本地 Markdown 阅读器"></a>
 
 <p align="center">
-  <a href="https://flowreadmd.com/reader/?lang=zh&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/web-zh.svg" width="190" alt="在线打开阅读器"></a>
+  <a href="https://flowreadmd.com/reader/zh/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/web-zh.svg" width="190" alt="在线打开阅读器"></a>
   &nbsp;
   <a href="https://apps.apple.com/cn/app/id6823574802?pt=129406481&amp;ct=github_reader&amp;mt=12"><img src="media/mac-zh.svg" width="190" alt="下载 Mac 版"></a>
 </p>
-
-**[Flow Paste · 在线转 Markdown](https://flowreadmd.com/paste/zh/?utm_source=github&utm_campaign=reader)** · [查看源码](https://github.com/flowreadmd/paste-to-markdown)
 
 ## 从一个文件夹开始
 
 打开一份项目方案，顺着链接跳到架构笔记，放大 Mermaid 图，再回到刚才读到的段落。文件留在你的电脑上，原文不会被修改。
 
-**试试看** · [打开在线阅读器](https://flowreadmd.com/reader/?lang=zh&utm_source=github&utm_medium=readme&utm_campaign=reader)，选择本地 Markdown 文件夹，点开一篇笔记。用顶部的太阳图标切换主题。
+**试试看** · [打开在线阅读器](https://flowreadmd.com/reader/zh/?utm_source=github&utm_medium=readme&utm_campaign=reader)，选择本地 Markdown 文件夹，点开一篇笔记。用顶部的太阳图标切换主题。
 
 ### 同一篇笔记，三种阅读体验
 
@@ -49,3 +53,5 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 ## 验证
 
 运行 `npm test` 检查渲染逻辑。安装 Google Chrome 后，可在构建完成后运行 `npm run smoke` 验证浏览器交互。依赖和品牌说明见 [NOTICE.md](NOTICE.md)。
+
+**[Flow Paste · 在线转 Markdown](https://flowreadmd.com/paste/zh/?utm_source=github&utm_campaign=reader)** · [查看源码](https://github.com/flowreadmd/paste-to-markdown)

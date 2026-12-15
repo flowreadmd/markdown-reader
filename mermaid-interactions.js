@@ -295,7 +295,7 @@ export function installMermaidInteractions({ reader, refreshIcons }) {
       const existing = resolveMermaidGlobal();
       if (existing) return resolve(existing);
       const script = document.createElement('script');
-      script.src = MERMAID_SRC;
+      script.src = new URL(MERMAID_SRC, import.meta.url).href;
       // The global's API can attach a tick after onload fires, so poll briefly
       // instead of rejecting immediately when it isn't ready on the first check.
       script.onload = () => waitForMermaidGlobal(resolve, reject);

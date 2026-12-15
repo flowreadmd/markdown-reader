@@ -1,20 +1,24 @@
 **English** · [简体中文](README.zh-CN.md)
 
-<a href="https://flowreadmd.com/reader/?lang=en&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/cover-en.png" width="100%" alt="Flow Reader · Local Markdown reader"></a>
+# Flow Reader · Online Markdown reader and viewer
+
+Flow Reader is a free Markdown viewer for local files and folders. Use the outline to jump through long notes, preview Mermaid diagrams and LaTeX math, or follow links between files. The browser reads the originals without modifying them. The interface supports 16 languages.
+
+[Read Markdown online](https://flowreadmd.com/reader/en/?utm_source=github&utm_medium=readme&utm_campaign=reader) · [Preview a sample with diagrams and math](https://flowreadmd.com/reader/en/?demo=transformer&utm_source=github&utm_medium=readme&utm_campaign=reader)
+
+<a href="https://flowreadmd.com/reader/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/cover-en.png" width="100%" alt="Flow Reader · Local Markdown reader"></a>
 
 <p align="center">
-  <a href="https://flowreadmd.com/reader/?lang=en&amp;utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/web-en.svg" width="190" alt="Open web reader"></a>
+  <a href="https://flowreadmd.com/reader/en/?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=reader"><img src="media/web-en.svg" width="190" alt="Open web reader"></a>
   &nbsp;
   <a href="https://apps.apple.com/app/id6823574802?pt=129406481&amp;ct=github_reader&amp;mt=12"><img src="media/mac-en.svg" width="190" alt="Get Flow for Mac"></a>
 </p>
-
-**[Flow Paste · Convert to Markdown](https://flowreadmd.com/paste/en/?utm_source=github&utm_campaign=reader)** · [Source](https://github.com/flowreadmd/paste-to-markdown)
 
 ## Start with a folder
 
 Open a design proposal, follow a link to the architecture notes, zoom in on a Mermaid diagram, then jump back to the paragraph you were reading. Your files stay on your device, unchanged.
 
-**Try it** · [Open the web reader](https://flowreadmd.com/reader/?lang=en&utm_source=github&utm_medium=readme&utm_campaign=reader), choose a Markdown folder and select a note. Click the sun in the toolbar to cycle through the themes.
+**Try it** · [Open the web reader](https://flowreadmd.com/reader/en/?utm_source=github&utm_medium=readme&utm_campaign=reader), choose a Markdown folder and select a note. Click the sun in the toolbar to cycle through the themes.
 
 ### One note, three ways to read
 
@@ -29,6 +33,8 @@ Open a design proposal, follow a link to the architecture notes, zoom in on a Me
 Copy an AI response and press **⇧⌘V** on your Mac. Flow turns the clipboard into a Markdown note in your local library. Come back to the tables, equations and code in your preferred theme.
 
 **[Get Flow on the Mac App Store ↗](https://apps.apple.com/app/id6823574802?pt=129406481&ct=github_reader&mt=12)**
+
+**[Flow Paste · Convert to Markdown](https://flowreadmd.com/paste/en/?utm_source=github&utm_campaign=reader)** · [Source](https://github.com/flowreadmd/paste-to-markdown)
 
 ## Run locally
 

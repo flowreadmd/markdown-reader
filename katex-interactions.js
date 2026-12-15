@@ -67,7 +67,7 @@ export function installKatexInteractions({ reader }) {
     return new Promise(resolve => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = 'vendor/katex/katex.min.css';
+      link.href = new URL('./vendor/katex/katex.min.css', import.meta.url).href;
       link.dataset.katexStylesheet = 'true';
       link.addEventListener('load', resolve, { once: true });
       link.addEventListener('error', resolve, { once: true });
