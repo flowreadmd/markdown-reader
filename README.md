@@ -20,6 +20,8 @@ Open a design proposal, follow a link to the architecture notes, zoom in on a Me
 
 **Try it** · [Open the web reader](https://flowreadmd.com/reader/en/?utm_source=github&utm_medium=readme&utm_campaign=reader), choose a Markdown folder and select a note. Click the sun in the toolbar to cycle through the themes.
 
+Opening one `.md` file does not grant access to its neighboring files. For local images or links between notes, choose a common parent folder containing the notes and their assets.
+
 ### One note, three ways to read
 
 | Focus | Depth | Paper |
@@ -48,7 +50,13 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 [Open the reader](http://127.0.0.1:8080/) or [read the sample](http://127.0.0.1:8080/?demo=transformer).
 The [sample Markdown](examples/transformer.md) exercises diagrams, math and code.
-To self-host, serve the contents of `dist/` over HTTPS. Keep the vendor files and notices together. Opening the HTML directly from disk will not load the modules.
+To self-host, set your public base URL before building so canonical links, sharing images and the sitemap point to your host. Keep the trailing `/`:
+
+```sh
+READER_URL=https://your.example/reader/ npm run build
+```
+
+Serve the contents of `dist/` over HTTPS at that path. Keep the vendor files and notices together. Opening the HTML directly from disk will not load the modules.
 
 ## Local files and privacy
 
@@ -59,3 +67,7 @@ Chrome and Edge on desktop offer the full folder picker on HTTPS or localhost. O
 ## Check a change
 
 Run `npm test` for renderer tests. After building, run `npm run smoke` with Google Chrome installed for a local browser check. See [third-party notices](NOTICE.md) for dependencies and branding.
+
+## Feedback and contributions
+
+[Report a bug](https://github.com/flowreadmd/markdown-reader/issues/new?template=bug_report.yml) with a small, anonymized example and your browser version. For the source map, checks and pull requests, see [Contributing](CONTRIBUTING.md) · [贡献指南](CONTRIBUTING.zh-CN.md).

@@ -1,0 +1,52 @@
+name: Bug report / 问题反馈
+description: Report a reproducible Reader problem / 反馈可复现的阅读器问题
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or 中文 are welcome. Share a small, anonymized example, not a real note library.
+        请提供最小脱敏示例，不要上传真实笔记库、个人信息或凭证。
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS versions / 浏览器与系统版本
+      placeholder: Chrome 140, macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: entry
+    attributes:
+      label: How did you open the content? / 如何打开内容？
+      options:
+        - Bundled sample / 自带示例
+        - One Markdown file / 单个 Markdown 文件
+        - A folder / 文件夹
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. Open the reader / 打开阅读器
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / 预期与实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal Markdown or made-up directory tree / 最小 Markdown 或虚构目录结构
+      description: Include relative links for image or note-link problems. / 图片或笔记链接问题请附相对链接。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting / 提交前
+      options:
+        - label: I removed private content and credentials. / 已去掉私人内容和凭证。
+          required: true
